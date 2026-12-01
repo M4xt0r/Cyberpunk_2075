@@ -30,6 +30,7 @@ import { enregistrerVision, brancherVision } from "./hud/vision.mjs";
 import { brancherDefilement, majBoutonDefilement, migrerFondsDefilement } from "./hud/defilement.mjs";
 import { brancherC4 } from "./hud/c4.mjs";
 import { brancherArsenal } from "./hud/arsenal.mjs";
+import { brancherNiveauRapide } from "./hud/niveau-rapide.mjs";
 import { chargerIndicateurs, dessinerIndicateurs, redessinerActeur } from "./hud/indicateurs.mjs";
 
 const { ID_SYSTEME, CHEMIN } = CONFIG_CP;
@@ -49,6 +50,7 @@ Hooks.once("init", () => {
   brancherDefilement();
   brancherC4();
   brancherArsenal();
+  brancherNiveauRapide();
   Object.assign(CONFIG.Actor.dataModels, {
     personnage: PersonnageData,
     ennemi: EnnemiData,

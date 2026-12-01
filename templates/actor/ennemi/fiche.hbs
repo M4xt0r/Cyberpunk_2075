@@ -135,6 +135,7 @@
       <h2 class="cp-lbl cp-doux cp-titre-h2">{{#if edition}}Items · build de chacun{{else}}Équipement · build {{system.build}}{{/if}}</h2>
       {{#unless edition}}{{#if system.hacks.utilises}}<span class="cp-ligne cp-gap4"><span class="cp-ic cp-ic-ram cp-bleu cp-ic-14"></span><span class="cp-num cp-petit">{{ram.value}}/{{ram.max}}</span></span>{{/if}}{{/unless}}
     </div>
+    <div class="cp-en-items cp-col cp-gap6">
     {{#each items}}
     <div class="cp-en-item" data-item-id="{{id}}">
       <div class="cp-ligne cp-gap6">
@@ -157,6 +158,7 @@
     {{else}}
     <p class="cp-petit cp-doux">Rien dans ce build.{{#if peutModifier}} Glisse des armes, implants ou hacks sur la fiche.{{/if}}</p>
     {{/each}}
+    </div>
     {{#if edition}}<div class="cp-zone-depot">+ Glisser une arme, un implant ou un hack · puis choisir son build</div>{{/if}}
   </section>
 

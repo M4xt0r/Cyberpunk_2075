@@ -44,7 +44,7 @@ export default class FicheEnnemi extends HandlebarsApplicationMixin(ActorSheetV2
   };
 
   static PARTS = {
-    corps: { template: `${CHEMIN}/templates/actor/ennemi/fiche.hbs` }
+    corps: { template: `${CHEMIN}/templates/actor/ennemi/fiche.hbs`, scrollable: [".cp-en-items", ""] }
   };
 
   _mode = "jeu";

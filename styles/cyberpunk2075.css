@@ -418,6 +418,12 @@
   font-family: var(--cp-f-titre); font-weight: 600; font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
   border: 1px solid var(--niv); color: var(--niv-txt); padding: 1px 6px; flex: none;
 }
+/* Niveau rapide : clic sur le badge d'un item d'une fiche */
+.cp2075 .cp-badge-niv.cp-niv-cliquable { cursor: pointer; }
+.cp2075 .cp-badge-niv.cp-niv-cliquable:hover { background: var(--niv-fond); }
+.cp-niv-menu { position: fixed; z-index: 10000; display: flex; flex-direction: column; gap: 4px; padding: 6px; background: #16151C; border: 1px solid #3A3843; box-shadow: 0 6px 18px #000a; }
+.cp-niv-menu .cp-badge-niv { cursor: pointer; background: transparent; min-height: 0; height: auto; line-height: 1.4; text-align: left; padding: 3px 10px; font-size: 11px; }
+.cp-niv-menu .cp-badge-niv:hover, .cp-niv-menu .cp-niv-actuel { background: var(--niv-fond); }
 .cp2075 .cp-sel-niveau { width: auto; min-height: 26px; padding: 2px 4px; font-size: 12px; }
 
 /* Petits boutons ⓘ et quantités */
@@ -770,6 +776,10 @@
 .cp2075 .cp-ic-14 { width: 14px; height: 14px; }
 .cp2075.fiche-ennemi .window-content, .cp2075.fiche-bien .window-content { padding: 0; }
 .cp2075 .cp-ennemi { display: flex; flex-direction: column; gap: 14px; padding: 16px; background: var(--cp-sol); }
+/* Équipement de l'ennemi : boîte qui défile, et fiche jamais plus haute que l'écran */
+.cp2075 .cp-en-items { max-height: 42vh; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+.cp2075.fiche-ennemi { max-height: 96vh; }
+.cp2075.fiche-ennemi .window-content { overflow-y: auto; }
 .cp2075 .cp-ennemi-mort .cp-en-tete { opacity: .55; filter: grayscale(.7); }
 .cp2075 .cp-en-tete { display: flex; gap: 12px; align-items: flex-start; }
 .cp2075 .cp-en-portrait { width: 84px; height: 84px; object-fit: cover; border: 1px solid var(--cp-bordure); background: var(--cp-carte); flex: none;
