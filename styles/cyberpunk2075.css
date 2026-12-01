@@ -1026,3 +1026,25 @@
 }
 #cp-frise-combat .cp-fr-vide { font-size: 12px; color: var(--cp-doux); padding: 0 8px; }
 #cp-frise-combat .cp-fr-attente { white-space: nowrap; }
+
+/* ---------- Panneau des caméras (MJ) ---------- */
+#cp-bouton-cameras { background: #23222B; color: var(--cp-texte, #EEEDE8); border: 1px solid #3A3843; }
+.cp-cameras .window-content { padding: 12px; background: var(--cp-sol, #121116); color: var(--cp-texte, #EEEDE8); display: flex; flex-direction: column; gap: 10px; }
+.cp-cameras .cp-cam-vide { text-align: center; padding: 18px 6px; line-height: 1.5; }
+.cp-cameras .cp-cam-nav { display: flex; align-items: center; gap: 8px; }
+.cp-cameras .cp-cam-fleche { flex: none; width: 40px; height: 64px; font-size: 20px; background: #1C1B22; color: var(--cp-jaune, #F2CF3A); border: 1px solid #3A3843; }
+.cp-cameras .cp-cam-fleche:disabled { opacity: .3; }
+.cp-cameras .cp-cam-carte { flex: 1; display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 10px; padding: 8px; background: #1C1B22; border: 1px solid var(--cp-jaune, #F2CF3A); }
+.cp-cameras .cp-cam-carte img { grid-row: span 2; width: 56px; height: 56px; border: 0; object-fit: contain; }
+.cp-cameras .cp-cam-eteinte { border-color: #3A3843; opacity: .7; }
+.cp-cameras .cp-cam-nom { font-family: var(--cp-f-titre); font-weight: 700; font-size: 16px; }
+.cp-cameras .cp-cam-etat { font-size: 11px; color: #A3A1AB; }
+.cp-cameras .cp-cam-boutons { display: flex; gap: 8px; }
+.cp-cameras .cp-cam-boutons button { flex: 1; }
+.cp-cameras .cp-cam-titre { font-family: var(--cp-f-titre); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #A3A1AB; }
+.cp-cameras .cp-cam-joueurs { display: flex; flex-wrap: wrap; gap: 6px; }
+.cp-cameras .cp-cam-joueur { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 8px; border: 1px solid var(--couleur, #3A3843); background: #1C1B22; font-size: 13px; }
+.cp-cameras .cp-cam-joueur button { width: 20px; height: 20px; min-height: 0; padding: 0; line-height: 1; background: none; border: 0; color: #FF4D5E; }
+.cp-cameras .cp-cam-ajout { display: flex; gap: 6px; }
+.cp-cameras .cp-cam-ajout select { flex: 1; }
+.cp-cameras .cp-doux { color: #A3A1AB; }

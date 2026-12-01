@@ -31,6 +31,7 @@ import { brancherDefilement, majBoutonDefilement, migrerFondsDefilement } from "
 import { brancherC4 } from "./hud/c4.mjs";
 import { brancherArsenal } from "./hud/arsenal.mjs";
 import { brancherNiveauRapide } from "./hud/niveau-rapide.mjs";
+import { brancherCameras, ajouterBoutonCameras } from "./hud/cameras.mjs";
 import { chargerIndicateurs, dessinerIndicateurs, redessinerActeur } from "./hud/indicateurs.mjs";
 
 const { ID_SYSTEME, CHEMIN } = CONFIG_CP;
@@ -51,6 +52,7 @@ Hooks.once("init", () => {
   brancherC4();
   brancherArsenal();
   brancherNiveauRapide();
+  brancherCameras();
   Object.assign(CONFIG.Actor.dataModels, {
     personnage: PersonnageData,
     ennemi: EnnemiData,
@@ -254,6 +256,7 @@ Hooks.once("ready", async () => {
   barre.render({ force: true });
   ajouterBoutonTour();
   majBoutonDefilement();
+  ajouterBoutonCameras();
   migrerFondsDefilement().catch(err => console.warn("Cyberpunk 2075 | Fonds de poursuite :", err));
   frise = new FriseCombat();
   frise.render({ force: true });

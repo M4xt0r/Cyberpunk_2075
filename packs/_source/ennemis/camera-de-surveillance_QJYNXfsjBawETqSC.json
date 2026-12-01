@@ -1,0 +1,112 @@
+{
+  "_id": "QJYNXfsjBawETqSC",
+  "_key": "!actors!QJYNXfsjBawETqSC",
+  "name": "Caméra de surveillance",
+  "type": "ennemi",
+  "img": "systems/cyberpunk2075/assets/tokens/objets/camera_off.webp",
+  "system": {
+    "faction": "Sécurité",
+    "rang": "Caméra de surveillance",
+    "rangNiveau": 1,
+    "nature": "robot",
+    "yeuxCyber": "auto",
+    "volant": false,
+    "build": "A",
+    "caracs": {
+      "const": {
+        "bonus": 0
+      },
+      "ref": {
+        "bonus": 0
+      },
+      "captec": {
+        "bonus": 0
+      },
+      "int": {
+        "bonus": 0
+      },
+      "safr": {
+        "bonus": 0
+      }
+    },
+    "competencesCles": [],
+    "vie": {
+      "value": 10,
+      "max": 10,
+      "forcer": 10
+    },
+    "ram": {
+      "value": 0,
+      "max": 0,
+      "forcer": 0
+    },
+    "humanite": {
+      "value": 0,
+      "max": 100
+    },
+    "adaptabilite": {
+      "forcer": 5
+    },
+    "glace": {
+      "forcer": 12
+    },
+    "attention": {
+      "forcer": null
+    },
+    "initiative": {
+      "bonus": 0
+    },
+    "deplacement": {
+      "bonus": 0
+    },
+    "reduction": 0,
+    "reductionSauf": [],
+    "immunites": [],
+    "bm": 2,
+    "couvert": 0,
+    "notes": "<p>Vue à 60° dans la direction du token (le faire pivoter). Panneau « Caméras » du MJ : allumer, éteindre, donner la vue aux joueurs.</p>"
+  },
+  "items": [],
+  "effects": [],
+  "folder": "jdWyu3GGNxwk01yN",
+  "sort": 5,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "cyberpunk2075": {
+      "camera": true
+    }
+  },
+  "prototypeToken": {
+    "name": "Caméra de surveillance",
+    "texture": {
+      "src": "systems/cyberpunk2075/assets/tokens/objets/camera_surveillance.webm"
+    },
+    "width": 1,
+    "height": 1,
+    "actorLink": false,
+    "disposition": -1,
+    "displayBars": 0,
+    "bar1": {
+      "attribute": "vie"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "sight": {
+      "enabled": true,
+      "range": 15,
+      "angle": 60,
+      "visionMode": "basic"
+    },
+    "lockRotation": false,
+    "displayName": 30,
+    "flags": {
+      "cyberpunk2075": {
+        "camera": true,
+        "allumee": true
+      }
+    }
+  }
+}

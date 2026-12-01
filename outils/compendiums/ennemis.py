@@ -216,6 +216,16 @@ def ennemis():
                               lambda c: arme_propre(c, "Missile", "autre", "1d12", 5, competence="armeLourde", zone=3, munitions=2, typeDeg="explosion")]))
     docs.append(ennemi("Militech", aegis, "Militech Aegis X2", 1, zero, V(14, 5, 12, 0), tir(5), nature="robot", dossier=courant[0], sort=4,
                        extra=[lambda c: arme_propre(c, "Tourelle", "pistolet", "1d6", 3)]))
+    # Caméra de surveillance : token qui voit à 60° (le MJ donne sa vue aux joueurs depuis le panneau Caméras)
+    cam = ennemi("Sécurité", img("ennemis", "militech-aegis"), "Caméra de surveillance", 1, zero, V(10, 5, 12, 0), {}, nature="robot",
+                 dossier=courant[0], sort=5, token_image="systems/cyberpunk2075/assets/tokens/objets/camera_surveillance.webm",
+                 nom_affiche="Caméra de surveillance",
+                 notes="Vue à 60° dans la direction du token (le faire pivoter). Panneau « Caméras » du MJ : allumer, éteindre, donner la vue aux joueurs.")
+    cam["prototypeToken"].update({"sight": {"enabled": True, "range": 15, "angle": 60, "visionMode": "basic"}, "lockRotation": False,
+                                  "displayName": 30, "displayBars": 0, "flags": {SYS: {"camera": True, "allumee": True}}})
+    cam["flags"] = {SYS: {"camera": True}}
+    cam["img"] = "systems/cyberpunk2075/assets/tokens/objets/camera_off.webp"
+    docs.append(cam)
     # Citoyens : un PNJ par token fourni (assets/tokens/pnj), avec les stats du Choom de base, neutres
     fid, image = F("Citoyens", "choom")
     for i, (fichier, nom) in enumerate(pnj_tokens()):
