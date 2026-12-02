@@ -58,7 +58,7 @@ let numeroEclair = 0;
  * @param {{x:number, y:number}} centre
  * @param {object} o  rayon (m), couleur, duree (ms), intensite (coloration 0-1)
  */
-async function eclair(centre, { rayon = 6, couleur = "#ffd27a", duree = 250, intensite = 0.35 } = {}) {
+async function eclair(centre, { rayon = 6, couleur = "#ffd27a", duree = 250, intensite = 0.35, elevation = 0 } = {}) {
   const Source = foundry.canvas?.sources?.PointLightSource;
   if ( !Source || !canvas?.ready || !centre ) return;
   const pxParM = canvas.dimensions.size / canvas.dimensions.distance;
@@ -68,7 +68,7 @@ async function eclair(centre, { rayon = 6, couleur = "#ffd27a", duree = 250, int
     source = new Source({ sourceId: `cp2075.eclair.${++numeroEclair}` });
     const donnees = f => {
       const dim = Math.max(1, rayon * pxParM * f);
-      return { x: centre.x, y: centre.y, elevation: 0, dim, bright: dim / 2, radius: dim,
+      return { x: centre.x, y: centre.y, elevation, dim, bright: dim / 2, radius: dim,
         color: foundry.utils.Color.from(couleur), alpha: intensite * f, attenuation: 0.6, luminosity: 0.5,
         walls: true, vision: false, priority: 100 };
     };
@@ -102,7 +102,9 @@ function eclairDeZone(src, centre, rayonM) {
 }
 
 /** Lueur de bouche du canon au départ d'un tir. */
-const eclairDeTir = (source, rafale = 1) => eclair(source.center, { rayon: 6, couleur: "#ffd27a", duree: rafale > 1 ? 380 : 220, intensite: 0.3 });
+/** Lueur de bouche du canon, à la hauteur du tireur (toit, balcon…). */
+const eclairDeTir = (source, rafale = 1) => eclair(source.center, { rayon: 6, couleur: "#ffd27a", duree: rafale > 1 ? 380 : 220, intensite: 0.3,
+  elevation: Number(source.document?.elevation) || 0 });
 
 /* -------------------------------------------- */
 
